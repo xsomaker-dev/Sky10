@@ -7,6 +7,21 @@
   <meta name="description" content="SkyLand Store - Loja de produtos digitais premium.">
   <title>SkyLand Store | Loja Oficial</title>
   <link rel="stylesheet" href="style.css">
+
+  <style>
+    .hot-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #ff8c00, #ff4500);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 900;
+      padding: 5px 12px;
+      border-radius: 6px;
+      box-shadow: 0 0 12px rgba(255, 100, 0, 0.45);
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+  </style>
 </head>
 <body>
 
@@ -49,6 +64,7 @@
 
   <div id="pixArea" style="display: none;">
     <h3>💳 Pagamento via PIX</h3>
+
     <div class="aviso-pix">
       ⏱️ Você tem até 24h para solicitar reembolso. Após o pagamento, envie o comprovante para o atendimento da loja. A entrega será feita no Discord após a confirmação do pagamento.
     </div>
@@ -56,12 +72,16 @@
     <div class="pix-box">
       <p>Valor: <strong id="valorPix">R$ 0,00</strong></p>
       <h4>Código PIX:</h4>
+
       <textarea id="codigoPix" readonly aria-label="Código PIX copia e cola" style="width: 100%; height: 100px; font-size: 12px; padding: 10px;">00020101021226780014br.gov.bcb.pix2556qrcode.lbpay.com.br/cob/d95802370e78479aa2d2426fd4b6219b5204000053039865802BR5905LBPay6009SAO PAULO62070503***630480F2</textarea>
+
       <button type="button" class="primary-button" style="margin-top: 10px;" onclick="copiarCodigoPix()">📋 Copiar Código PIX</button>
     </div>
 
     <p class="texto-aviso-final">Após realizar o pagamento, envie o comprovante para a loja:</p>
+
     <button type="button" class="primary-button" style="margin-top: 10px; background: linear-gradient(135deg, #39ff9e, #28c76f);" onclick="confirmarPagamento()">✅ Já Paguei</button>
+
     <button type="button" class="bt-voltar" onclick="voltarParaCarrinho()">← Voltar</button>
   </div>
 
@@ -89,7 +109,9 @@
 <section class="hero" id="inicio">
   <div class="hero-content">
     <span class="tag">✨ Produtos Digitais Premium</span>
+
     <h1>Bem-vindo à <span>SkyLand Store</span></h1>
+
     <p>Encontre scripts e produtos digitais com informações claras, suporte e entrega após a confirmação do pagamento.</p>
 
     <div class="hero-features">
@@ -121,7 +143,9 @@
       <div class="product-info">
         <span class="product-category">🔧 Script Premium</span>
         <h3>Maru Hub</h3>
+
         <p class="product-sales" style="color:#39ff9e; font-weight:bold; font-size:13px;">✓ +200 VENDIDOS</p>
+
         <p class="product-description">Script completo e otimizado. Licença permanente com atualizações gratuitas.</p>
 
         <div class="product-bottom">
@@ -140,7 +164,9 @@
       <div class="product-info">
         <span class="product-category">🔧 Script Premium</span>
         <h3>Banana Cat Hub</h3>
+
         <p class="product-sales" style="color:#39ff9e; font-weight:bold; font-size:13px;">✓ +50 VENDIDOS</p>
+
         <p class="product-description">Versão premium com suporte incluso e atualizações vitalícias.</p>
 
         <div class="product-bottom">
@@ -159,7 +185,12 @@
       <div class="product-info">
         <span class="product-category">🔧 Script Premium</span>
         <h3>Hoho Hub</h3>
+
+        <!-- SELO HOT EXCLUSIVO DO HOHO HUB -->
+        <span class="hot-badge">🔥 HOT</span>
+
         <p class="product-sales" style="color:#39ff9e; font-weight:bold; font-size:13px;">✓ +300 VENDIDOS</p>
+
         <p class="product-description">Script premium com licença permanente.</p>
 
         <div class="product-bottom">
@@ -180,6 +211,7 @@
   </div>
 
   <div class="terms-box">
+
     <div class="term-item">
       <h3>📦 Entrega</h3>
       <p>Após a confirmação do pagamento, seu produto será enviado no Discord informado no pedido em até 24 horas.</p>
@@ -199,12 +231,14 @@
       <h3>🛠️ Suporte</h3>
       <p>Dúvidas? Entre em contato pelo Discord oficial da loja. Estamos disponíveis para ajudar com informações sobre o pedido e a entrega.</p>
     </div>
+
   </div>
 </section>
 
 <!-- RODAPÉ -->
 <footer class="footer">
   <p>© 2026 SkyLand Store — Todos os direitos reservados</p>
+
   <div class="footer-links">
     <a href="#inicio">Início</a>
     <a href="#produtos">Produtos</a>
