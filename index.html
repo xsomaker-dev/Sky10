@@ -4,199 +4,175 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#080b16">
-  <meta name="description" content="SkyLand Store - Sua loja de produtos digitais.">
+  <meta name="description" content="SkyLand Store - Loja de produtos digitais.">
   <title>SkyLand Store | Loja Oficial</title>
   <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-  <!-- CABEÇALHO -->
-  <header class="header">
-    <div class="header-content">
-      <a href="#inicio" class="logo">✨ SKY<span>LAND</span> ✨</a>
-      <nav class="nav" aria-label="Navegação principal">
-        <a href="#inicio">🏠 Início</a>
-        <a href="#produtos">🛍️ Produtos</a>
-        <a href="#termos">📜 Termos</a>
-        <a href="#suporte">💬 Suporte</a>
-      </nav>
-      <button class="cart-button" type="button" onclick="abrirCarrinho()" aria-label="Abrir carrinho">
-        🛒 Carrinho <span id="cartCount">0</span>
-      </button>
+
+<!-- SOBREPOSIÇÃO DO CARRINHO -->
+<div id="overlay" class="overlay" onclick="fecharCarrinho()"></div>
+
+<!-- PAINEL DO CARRINHO LATERAL -->
+<div id="cartPanel" class="cart-panel">
+  <div class="cart-header">
+    <h2>🛒 Meu Carrinho</h2>
+    <button onclick="fecharCarrinho()">✕</button>
+  </div>
+
+  <div id="cartItems" class="cart-items">
+    <p>Seu carrinho está vazio 🛒</p>
+  </div>
+
+  <div id="cartTotal" class="cart-total" style="display: none;">
+    <span><strong>Total:</strong></span>
+    <strong id="valorTotal">R$ 0,00</strong>
+  </div>
+
+  <div id="checkoutForm" style="display: none;">
+    <h3>Finalizar Compra</h3>
+    <label>Seu Nome</label>
+    <input type="text" id="nomeComprador" placeholder="Digite seu nome">
+    
+    <label>Seu Discord</label>
+    <input type="text" id="discordComprador" placeholder="Seu usuário#0000">
+    
+    <label class="terms-checkbox">
+      <input type="checkbox" id="aceitaTermos">
+      Li e aceito os termos de compra e reembolso
+    </label>
+    
+    <button class="primary-button" style="margin-top: 15px;" onclick="mostrarPix()">Ir para Pagamento PIX</button>
+    <button class="bt-voltar" onclick="voltarParaCarrinho()">← Voltar</button>
+  </div>
+
+  <div id="pixArea" style="display: none;">
+    <h3>💳 Pagamento via PIX</h3>
+    <div class="aviso-pix">
+      ⏱️ Você tem até 24h para solicitar reembolso. Após o pagamento, envie o comprovante e seu produto será enviado no Discord.
     </div>
-  </header>
-
-  <main>
-    <!-- INÍCIO -->
-    <section class="hero" id="inicio">
-      <div class="hero-content">
-        <span class="tag">🚀 BEM‑VINDO À SKYLAND STORE ✨</span>
-        <h1>SUA JORNADA<br>COMEÇA NA <span>SKYLAND</span></h1>
-        <p>Encontre os melhores scripts premium e aproveite uma experiência de compra simples, segura e rápida!</p>
-        <a href="#produtos" class="primary-button">🛍️ Explorar produtos →</a>
-        <div class="hero-features">
-          <div><span>⚡</span><p>Entrega digital após confirmação</p></div>
-          <div><span>🔒</span><p>Pagamento PIX rápido</p></div>
-          <div><span>💎</span><p>Produtos permanentes</p></div>
-          <div><span>💬</span><p>Suporte dedicado</p></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PRODUTOS -->
-    <section class="products-section reveal" id="produtos">
-      <div class="section-heading">
-        <span class="tag">🛒 NOSSA LOJA</span>
-        <h2>Produtos disponíveis</h2>
-        <p>Escolha seu produto e adicione ao carrinho.</p>
-      </div>
-      <div class="products-grid">
-        <!-- BANANA CAT HUB -->
-        <article class="product-card">
-          <div class="product-image">
-            <img src="bananahub.jpg" alt="Banana Cat Hub" loading="lazy">
-          </div>
-          <div class="product-info">
-            <span class="product-category">🔥 SCRIPT PREMIUM</span>
-            <h3>BANANA CAT HUB</h3>
-            <p class="product-description">Produto digital com entrega após confirmação do pagamento. PERMANENTE - lifetime.</p>
-            <div class="product-bottom">
-              <strong>R$ 20,00</strong>
-              <button class="primary-button" type="button" onclick="adicionarCarrinho('banana')">🛒 Adicionar ao carrinho</button>
-            </div>
-          </div>
-        </article>
-        <!-- MARU HUB -->
-        <article class="product-card">
-          <div class="product-image">
-            <img src="maruhub.jpg" alt="Maru Hub" loading="lazy">
-          </div>
-          <div class="product-info">
-            <span class="product-category">🔥 SCRIPT PREMIUM</span>
-            <h3>MARU HUB</h3>
-            <p class="product-description">Produto digital com entrega após confirmação do pagamento. PERMANENTE - lifetime.</p>
-            <div class="product-bottom">
-              <strong>R$ 15,00</strong>
-              <button class="primary-button" type="button" onclick="adicionarCarrinho('maru')">🛒 Adicionar ao carrinho</button>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- TERMOS -->
-    <section class="terms-section reveal" id="termos">
-      <div class="section-heading">
-        <span class="tag">📜 TERMOS DE SERVIÇO</span>
-        <h2>Regras da SkyLand Store</h2>
-        <p>Leia nossas condições antes de realizar sua compra.</p>
-      </div>
-      <div class="terms-box">
-        <div class="term-item">
-          <h3>✅ Política de reembolso</h3>
-          <p>Você pode solicitar reembolso em até 24 horas APENAS antes da entrega do produto digital! Após a entrega não será possível reembolso!</p>
-        </div>
-        <div class="term-item">
-          <h3>📌 Termos gerais</h3>
-          <p>Ao realizar uma compra, você concorda com os termos de serviço da SkyLand Store e não irá compartilhar o script comprado com outras pessoas!</p>
-        </div>
-        <div class="term-item">
-          <h3>💬 Como solicitar ajuda?</h3>
-          <p>Entre em contato com nosso suporte pelo Discord e informe os dados do pedido + comprovante de pagamento!</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- SUPORTE -->
-    <section class="support-section reveal" id="suporte">
-      <div class="section-heading">
-        <span class="tag">💬 SUPORTE SKYLAND</span>
-        <h2>Precisa de ajuda?</h2>
-        <p>Nossa equipe está disponível para ajudar.</p>
-      </div>
-      <div class="support-box">
-        <div class="support-icon">🤝</div>
-        <h3>Equipe de atendimento</h3>
-        <p>Nossa equipe auxilia na análise dos pedidos, confirmação de pagamentos e entrega dos produtos!</p>
-        <a class="primary-button" href="https://discord.com" target="_blank" rel="noopener noreferrer">💬 Entrar em contato no Discord →</a>
-      </div>
-    </section>
-  </main>
-
-  <!-- OVERLAY CARRINHO -->
-  <div id="cartOverlay" class="overlay" onclick="fecharCarrinho()"></div>
-  <!-- PAINEL CARRINHO (AQUI DENTRO VAI TUDO!) -->
-  <aside id="cartPanel" class="cart-panel" aria-label="Carrinho de compras">
-    <div class="cart-header">
-      <h2 id="tituloCarrinho">🛒 Meu carrinho</h2>
-      <button type="button" onclick="fecharCarrinho()" aria-label="Fechar carrinho">✕</button>
+    <div class="pix-box">
+      <p>Valor: <strong id="valorPix">R$ 0,00</strong></p>
+      <h4>Código PIX:</h4>
+      <textarea id="codigoPix" readonly style="width: 100%; height: 100px; font-size: 12px; padding: 10px;">00020126580014br.gov.bcb.pix01361d0731dc-1185-491f-a150-0f6b5464c1cd5204000053039865802BR5917Joao Pedro Araujo6009Sao Paulo62240520daqr384523334733774663048A34</textarea>
+      <button class="primary-button" style="margin-top: 10px;" onclick="copiarCodigoPix()">📋 Copiar Código PIX</button>
     </div>
+    <p class="texto-aviso-final">Após pagar, clique abaixo:</p>
+    <button class="primary-button" style="margin-top: 10px; background: linear-gradient(135deg, #39ff9e, #28c76f);" onclick="confirmarPagamento()">✅ Já Paguei</button>
+    <button class="bt-voltar" onclick="voltarParaCarrinho()">← Voltar</button>
+  </div>
 
-    <!-- ETAPA 1: LISTA DOS PRODUTOS NO CARRINHO -->
-    <div id="etapaCarrinho">
-      <div id="cartItems" class="cart-items"><p>Seu carrinho está vazio. 🥺</p></div>
-      <div class="cart-footer">
-        <div class="cart-total"><span>💸 Total:</span><strong id="cartTotal">R$ 0,00</strong></div>
-        <button class="primary-button full" type="button" onclick="irCheckout()">✅ Continuar para o checkout →</button>
-      </div>
-    </div>
+  <div id="cartFooter" class="cart-footer" style="display: block;">
+    <button id="btnContinuar" class="primary-button" style="margin-top: 15px;" onclick="mostrarCheckout()">Continuar para Checkout</button>
+  </div>
+</div>
 
-    <!-- ETAPA 2: FORMULÁRIO DE CHECKOUT -->
-    <div id="etapaCheckout" style="display:none;">
-      <span class="tag">📝 FINALIZAR COMPRA</span>
-      <h3>Preencha seus dados</h3>
-      <p>Preencha as informações abaixo para finalizar o seu pedido!</p>
-      <form id="checkoutForm">
-        <label for="customerName">👤 Nome completo</label>
-        <input id="customerName" name="name" type="text" placeholder="Digite seu nome completo" autocomplete="name" required>
-        <label for="customerEmail">📧 E‑mail</label>
-        <input id="customerEmail" name="email" type="email" placeholder="seuemail@email.com" autocomplete="email" required>
-        <label for="customerDiscord">💬 Usuário do Discord</label>
-        <input id="customerDiscord" name="discord" type="text" placeholder="Seu usuário do Discord" required>
-        <label class="terms-checkbox">
-          <input type="checkbox" id="aceitarTermos" required>
-          <span>✅ Li e aceito os termos de serviço e a política de reembolso.</span>
-        </label>
-        <button id="botaoEnviar" class="primary-button full" type="submit">💳 Ir para o pagamento →</button>
-      </form>
-      <button style="margin-top:12px; width:100%; padding:10px; border:none; border-radius:8px; background:#444; color:white;" onclick="voltarParaCarrinho()">⬅️ Voltar para o carrinho</button>
-    </div>
-
-    <!-- ETAPA 3: TELA DO PIX -->
-    <div id="etapaPix" style="display:none;">
-      <span class="tag">💳 PAGAMENTO VIA PIX</span>
-      <h3>✅ Confira o valor do pedido!</h3>
-      <p id="paymentDescription">Faça o pagamento do valor exato e depois nos avise!</p>
-      <div class="aviso-pix">
-        ⚠️ <strong>MUITO IMPORTANTE!</strong><br><br>✅ Transfira SOMENTE o valor EXATO!<br>✅ Não envie valores diferentes!<br>✅ Depois de pagar clique no botão abaixo!
-      </div>
-      <div class="pix-box">
-        <h4>🔑 CÓDIGO PIX COPIA E COLA</h4>
-        <textarea id="pixCode" readonly rows="3">COLOQUE AQUI O SEU CÓDIGO PIX COPIA E COLA COMPLETO</textarea>
-        <button class="primary-button full" type="button" onclick="copiarPix()">📋 COPIAR CÓDIGO PIX</button>
-      </div>
-      <p id="paymentStatus" class="payment-status">⏳ Aguardando a confirmação do pagamento!</p>
-      <button class="primary-button full" type="button" onclick="marcarAguardando()">✅ JÁ REALIZEI O PAGAMENTO!</button>
-      <p class="texto-aviso-final">🚀 A entrega só será feita após a confirmação da nossa equipe!</p>
-      <button style="margin-top:12px; width:100%; padding:10px; border:none; border-radius:8px; background:#444; color:white;" onclick="voltarParaCheckout()">⬅️ Voltar para os dados</button>
-    </div>
-  </aside>
-
-  <!-- RODAPÉ -->
-  <footer class="footer">
-    <a href="#inicio" class="logo">✨ SKY<span>LAND</span> ✨</a>
-    <p>Sua jornada começa na SkyLand.</p>
-    <div class="footer-links">
+<!-- CABEÇALHO -->
+<header class="header">
+  <div class="header-content">
+    <a href="#inicio" class="logo">SKY<span>LAND</span></a>
+    <nav class="nav">
       <a href="#inicio">Início</a>
       <a href="#produtos">Produtos</a>
       <a href="#termos">Termos</a>
-      <a href="#suporte">Suporte</a>
-    </div>
-    <p>© 2026 SkyLand Store. Todos os direitos reservados.</p>
-    <span>Loja de produtos digitais.</span>
-  </footer>
+    </nav>
+    <button class="cart-button" onclick="abrirCarrinho()">🛒 Carrinho</button>
+  </div>
+</header>
 
-  <script src="script.js"></script>
+<!-- SEÇÃO INÍCIO -->
+<section class="hero" id="inicio">
+  <div class="hero-content">
+    <span class="tag">✨ Produtos Digitais Premium</span>
+    <h1>Bem-vindo à <span>SkyLand Store</span></h1>
+    <p>Os melhores scripts e produtos digitais, com segurança, suporte e garantia de qualidade.</p>
+    <div class="hero-features">
+      <div><span>⚡</span><p>Entrega Rápida</p></div>
+      <div><span>🛡️</span><p>Pagamento Seguro</p></div>
+      <div><span>💬</span><p>Suporte no Discord</p></div>
+      <div><span>⏱️</span><p>Reembolso em 24h</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SEÇÃO PRODUTOS -->
+<section class="products-section" id="produtos">
+  <div class="section-heading">
+    <h2>Nossos Produtos</h2>
+    <p>Escolha o que você precisa</p>
+  </div>
+  
+  <div class="products-grid">
+    <!-- PRODUTO 1 -->
+    <div class="product-card">
+      <div class="product-image">
+        <img src="maruhub.png" alt="Maru Hub">
+      </div>
+      <div class="product-info">
+        <span class="product-category">🔧 Script Premium</span>
+        <h3>Maru Hub</h3>
+        <p class="product-description">Script completo e otimizado. Licença permanente com atualizações gratuitas.</p>
+        <div class="product-bottom">
+          <strong>R$ 15,00</strong>
+          <button class="primary-button" onclick="adicionarAoCarrinho('Maru Hub', 15.00)">🛒 Adicionar ao Carrinho</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUTO 2 -->
+    <div class="product-card">
+      <div class="product-image">
+        <img src="bananacathub.png" alt="Banana Cat Hub">
+      </div>
+      <div class="product-info">
+        <span class="product-category">🔧 Script Premium</span>
+        <h3>Banana Cat Hub</h3>
+        <p class="product-description">Versão premium com todas as funcionalidades. Suporte incluso e atualizações vitalícias.</p>
+        <div class="product-bottom">
+          <strong>R$ 20,00</strong>
+          <button class="primary-button" onclick="adicionarAoCarrinho('Banana Cat Hub', 20.00)">🛒 Adicionar ao Carrinho</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEÇÃO TERMOS -->
+<section class="terms-section" id="termos">
+  <div class="section-heading">
+    <h2>📜 Termos de Compra e Reembolso</h2>
+    <p>Leia com atenção antes de comprar</p>
+  </div>
+  <div class="terms-box">
+    <div class="term-item">
+      <h3>📦 Entrega</h3>
+      <p>Após confirmação do pagamento, seu produto será enviado no Discord informado no pedido em até 24 horas.</p>
+    </div>
+    <div class="term-item">
+      <h3>⏱️ Política de Reembolso</h3>
+      <p>Oferecemos reembolso em até 24 horas após a compra, desde que o produto não tenha sido entregue ou utilizado. Após esse período, não aceitamos solicitações de reembolso por se tratar de produto digital.</p>
+    </div>
+    <div class="term-item">
+      <h3>🔑 Licença de Uso</h3>
+      <p>Ao comprar, você adquire uma licença de uso pessoal e intransferível. A revenda, distribuição ou compartilhamento do produto é proibido.</p>
+    </div>
+    <div class="term-item">
+      <h3>🛠️ Suporte</h3>
+      <p>Dúvidas? Entre em contato pelo nosso Discord. Estamos disponíveis para ajudar com instalação e uso do produto.</p>
+    </div>
+  </div>
+</section>
+
+<!-- RODAPÉ -->
+<footer class="footer">
+  <p>© 2025 SkyLand Store — Todos os direitos reservados</p>
+  <div class="footer-links">
+    <a href="#inicio">Início</a>
+    <a href="#produtos">Produtos</a>
+    <a href="#termos">Termos</a>
+  </div>
+</footer>
+
+<script src="script.js"></script>
 </body>
-        </html>
-        
+</html>
