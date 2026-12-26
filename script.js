@@ -1,6 +1,6 @@
 
 // ========================================
-// SKYLAND STORE - CARRINHO E CHECKOUT
+// SLICKZ HUB - CARRINHO E CHECKOUT
 // ========================================
 
 let carrinho = [];
